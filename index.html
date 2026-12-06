@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yago the Bear | Tatoueur cartoon à Paris Bastille</title>
+<meta name="description" content="Yago the Bear, artiste tatoueur spécialisé dans le cartoon à Paris Bastille : cartoon couleur, stickers, noir et gris. Discutons de ton projet.">
+<meta name="theme-color" content="#1b1626">
+<!--
+  TYPOS (provisoires, Yago choisira les siennes)
+  Display / outline : Anton            | alternatives : Bricolage Grotesque 800 étroit, Londrina Solid 900, Big Shoulders Display 900
+  Accent cartoon    : Bagel Fat One    | alternatives : Chango, Titan One, Rubik 900
+  Texte             : Bricolage Grotesque | alternatives : Onest, Figtree, DM Sans
+  Pour changer : remplacer le <link> ci-dessous et les variables --f-display / --f-fat / --f-body dans styles.css.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="sombre" data-accent="orange" data-accent-kind="vif" data-arrivee="intro" data-cta="scroll" data-styles="nuage" data-habillage="aplats" data-fond="trame" data-faq="complet" data-stickers="chande" data-avis="off">
+<script>
+/* Applique les variantes de l'URL avant le premier rendu (pas de flash). */
+(function(){var b=document.body,ok={arrivee:['hero','intro'],cta:['hover','scroll'],styles:['panneaux','onglets','nuage'],habillage:['patchs','aplats'],fond:['papier','trame','uni'],faq:['resume','complet'],stickers:['chande','statiques','aucun'],avis:['off','on'],theme:['clair','sombre'],accent:['violet','lilas','bleu','ciel','turquoise','vert','citron','jaune','orange','corail','rose','fuchsia']};
+/* accent choisi sur la roue : on réapplique tel quel les variables mémorisées (pas de flash, pas de calcul ici) */
+if(b.dataset.theme!=='clair'){try{var v=JSON.parse(localStorage.getItem('yago-accent-vars')||'null');if(v&&v.vars){for(var k in v.vars)b.style.setProperty(k,v.vars[k]);b.dataset.accent='roue';b.dataset.accentKind=v.kind}localStorage.removeItem('yago-theme')}catch(e){}}
+new URLSearchParams(location.search).forEach(function(v,k){if(ok[k]&&ok[k].indexOf(v)>-1)b.dataset[k]=v});
+document.documentElement.classList.add('js')})();
+</script>
+
+<!-- Filtre "presse typo" pour les titres embossés (fond papier) -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <clipPath id="clip-churro" clipPathUnits="objectBoundingBox"><path transform="scale(.01)" d="M49.8 1.5L62.6 10.3L74.3 8.0L78.6 19.5L93.0 25.9L89.4 37.6L99.3 47.9L89.0 61.3L91.9 77.1L79.2 80.2L74.7 89.5L60.4 89.3L51.5 97.3L41.2 90.7L25.5 93.0L20.2 79.7L7.7 74.4L10.3 60.8L0.1 47.4L9.6 37.6L8.6 27.1L20.6 21.9L27.2 7.9L40.7 9.6Z"/></clipPath>
+  <clipPath id="clip-crinkle" clipPathUnits="objectBoundingBox"><path transform="scale(.01)" d="M20 0L100 9L86 31L97 35L82 63L93 67L80 100L0 91L14 67L3 63L19 35L7 31Z"/></clipPath>
+  <clipPath id="clip-puff" clipPathUnits="objectBoundingBox"><rect x="0.09" y="0.00" width="0.91" height="0.31" rx=".14" ry=".155"/><rect x="0.00" y="0.23" width="0.88" height="0.31" rx=".14" ry=".155"/><rect x="0.08" y="0.46" width="0.90" height="0.31" rx=".14" ry=".155"/><rect x="0.02" y="0.69" width="0.84" height="0.31" rx=".14" ry=".155"/></clipPath>
+  <filter id="press" x="-5%" y="-10%" width="110%" height="125%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dy="2.2" result="lo"/>
+    <feGaussianBlur in="lo" stdDeviation=".7" result="lob"/>
+    <feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="lob" operator="in" result="light"/>
+    <feOffset in="SourceAlpha" dx=".6" dy="3" result="in1"/>
+    <feGaussianBlur in="in1" stdDeviation="1.6" result="in2"/>
+    <feComposite in="SourceAlpha" in2="in2" operator="out" result="edge"/>
+    <feFlood flood-color="#3b1517" flood-opacity=".5"/><feComposite in2="edge" operator="in" result="shade"/>
+    <feMerge><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
+  </filter>
+</svg>
+
+<canvas class="trame" id="trame" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="badge badge--mini" href="#top" aria-label="Yago the Bear, retour en haut"><span>YAGO</span></a>
+  <nav class="nav__links" aria-label="Navigation principale">
+    <a href="#styles">Styles</a><a href="#parcours">Parcours</a><a href="#goodies">Goodies</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="themes">
+    <button class="themes__toggle" type="button" aria-expanded="false" aria-controls="themes-list" aria-label="Changer la couleur d'accent"><i></i></button>
+    <div class="themes__list picker" id="themes-list" role="group" aria-label="Couleur d'accent">
+      <div class="wheel" role="slider" tabindex="0" aria-label="Teinte de la couleur d'accent" aria-valuemin="0" aria-valuemax="359" aria-valuenow="26" aria-valuetext="Teinte 26°, orange">
+        <span class="wheel__knob" aria-hidden="true"></span>
+        <span class="wheel__mid" aria-hidden="true"><b>Orange</b><small>26°</small></span>
+      </div>
+      <div class="picker__quick" role="group" aria-label="Couleurs rapides">
+        <button type="button" data-hue="18" style="--sw:hsl(18 96% 61%)" aria-label="Corail"></button>
+        <button type="button" data-hue="26" style="--sw:hsl(26 96% 61%)" aria-label="Orange"></button>
+        <button type="button" data-hue="48" style="--sw:hsl(48 96% 61%)" aria-label="Jaune"></button>
+        <button type="button" data-hue="68" style="--sw:hsl(68 96% 61%)" aria-label="Citron"></button>
+        <button type="button" data-hue="130" style="--sw:hsl(130 96% 61%)" aria-label="Vert"></button>
+        <button type="button" data-hue="170" style="--sw:hsl(170 96% 61%)" aria-label="Turquoise"></button>
+        <button type="button" data-hue="200" style="--sw:hsl(200 96% 61%)" aria-label="Ciel"></button>
+        <button type="button" data-hue="222" style="--sw:hsl(222 96% 61%)" aria-label="Bleu"></button>
+        <button type="button" data-hue="259" style="--sw:hsl(259 96% 61%)" aria-label="Violet"></button>
+        <button type="button" data-hue="305" style="--sw:hsl(305 96% 61%)" aria-label="Fuchsia"></button>
+        <button type="button" data-hue="335" style="--sw:hsl(335 96% 61%)" aria-label="Rose"></button>
+      </div>
+    </div>
+  </div>
+  <a class="nav__cta" href="#contact">Discussion de projet</a>
+</header>
+
+<main>
+
+<!-- ============ ARRIVÉE (hero photo / intro anneaux) ============ -->
+<section class="top" id="top">
+  <div class="hero__photo"><div class="ph hero__photo-in" data-label="photo : séance tattoo close-up (gants, machine)"></div></div>
+
+  <div class="hero__fly" aria-hidden="true">
+    <div class="flyp ph" style="--x:2;--y:11;--w:10;--r:-6" data-label="photo : tattoo cartoon"></div>
+    <div class="flyp ph" style="--x:86;--y:8;--w:10;--r:5;--pa:#ff6fa8;--pb:#ffd23f" data-label="photo : flash"></div>
+    <div class="flyp ph flyp--round" style="--x:24;--y:5;--w:6;--r:0;--pa:#3f7df0;--pb:#b9d4ff"></div>
+    <div class="flyp ph" style="--x:89;--y:50;--w:10;--r:-4" data-label="photo : sticker"></div>
+    <div class="flyp ph flyp--round" style="--x:1;--y:56;--w:9;--r:0;--pa:#6cc04a;--pb:#ffd23f"></div>
+    <div class="flyp ph" style="--x:12;--y:75;--w:13;--r:7;--pa:#17141f;--pb:#8f8a9c" data-label="photo : noir et gris"></div>
+    <div class="flyp ph" style="--x:70;--y:76;--w:16;--r:-5;--pa:#3f7df0;--pb:#c9b8ff" data-label="photo : atelier"></div>
+    <div class="flyp ph flyp--round" style="--x:64;--y:6;--w:5;--r:0"></div>
+  </div>
+
+  <div class="badge hero__badge" aria-hidden="true"><span>YAGO</span><small>the bear</small></div>
+
+  <div class="hero__content">
+    <h1 class="hero__title" aria-label="Le tatoueur spécialisé dans le cartoon à Paris" data-lines>
+      <span class="line"><span class="line__in">Le tatoueur</span></span>
+      <span class="line"><span class="line__in">spécialisé</span></span>
+      <span class="line-br"></span>
+      <span class="line"><span class="line__in">dans le</span></span>
+      <span class="line"><span class="line__in"><em>cartoon</em></span></span>
+      <span class="line"><span class="line__in">à Paris</span></span>
+    </h1>
+    <div class="hero__row">
+      <a class="cta cta--bubble cta--light" href="#contact">
+        <span class="cta__label">Discussion de projet</span>
+        <span class="cta__picto" aria-hidden="true">
+          <svg class="cta__bubble" viewBox="0 0 100 92"><path d="M24 5h54a17 17 0 0 1 17 17v28a17 17 0 0 1-17 17H46L18 88l8-21h-2A17 17 0 0 1 7 50V22A17 17 0 0 1 24 5z"/></svg>
+          <svg class="cta__arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+          <svg class="cta__sparks" viewBox="0 0 40 40"><path d="M6 30l8-8M20 22V8M30 26l8-6"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- Variante B : page unie, logo, petit texte, anneaux -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__rings"><!-- anneaux de l'icône Instagram, de l'extérieur vers le centre -->
+      <i class="ring" style="--d:56;--c:#7a4fd6"></i>
+      <i class="ring" style="--d:49;--c:#3f7df0"></i>
+      <i class="ring" style="--d:43;--c:#6cc04a"></i>
+      <i class="ring" style="--d:36;--c:#ffd23f"></i>
+      <i class="ring" style="--d:30;--c:#ff8a2b"></i>
+      <i class="ring" style="--d:24;--c:#f0452e"></i>
+      <i class="ring" style="--d:17;--c:#ff6fa8"></i>
+      <i class="ring" style="--d:11;--c:var(--paper)"></i>
+    </div>
+    <div class="intro__center">
+      <div class="badge intro__badge"><span>YAGO</span><small>the bear</small></div>
+      <p class="intro__txt">Le tatoueur spécialisé dans le cartoon à Paris</p>
+    </div>
+    <div class="intro__hint"><span></span></div>
+  </div>
+</section>
+
+<!-- ============ NUAGE DE PHOTOS (variante C) ============ -->
+<section class="cloud" aria-hidden="true">
+  <div class="cloud__stage">
+    <div class="cloud__dots"></div>
+    <p class="cloud__title"><span>Cartoon</span><span>Sticker</span><span>N&amp;G</span></p>
+  </div>
+</section>
+
+<!-- ============ BLOC 3 STYLES ============ -->
+<section class="styles" id="styles" aria-labelledby="styles-h">
+  <div class="fly" aria-hidden="true">
+    <div class="fly__i" style="--x:4;--y:5;--w:15;--d:.5;--r:-7"><div class="ph" data-label="photo : perso cartoon"></div></div>
+    <div class="fly__i" style="--x:79;--y:2;--w:17;--d:1.1;--r:5"><div class="ph" style="--pa:#ff6fa8;--pb:#ffd23f" data-label="photo : couleur"></div></div>
+    <div class="fly__i fly__i--ring" style="--x:26;--y:1;--w:9;--d:1.5;--c:var(--sun)"><i></i></div>
+    <div class="fly__i fly__i--ring" style="--x:66;--y:9;--w:6;--d:.7;--c:var(--red)"><i></i></div>
+    <div class="fly__i" style="--x:-3;--y:36;--w:13;--d:1.4;--r:6"><div class="ph" style="--pa:#3f7df0;--pb:#c9b8ff" data-label="photo : sticker"></div></div>
+    <div class="fly__i fly__i--ring" style="--x:91;--y:30;--w:11;--d:.6;--c:var(--blue)"><i></i></div>
+    <div class="fly__i" style="--x:88;--y:56;--w:14;--d:1.2;--r:-5"><div class="ph" style="--pa:#17141f;--pb:#8f8a9c" data-label="photo : noir et gris"></div></div>
+    <div class="fly__i fly__i--ring" style="--x:1;--y:66;--w:8;--d:.9;--c:var(--ink)"><i></i></div>
+    <div class="fly__i" style="--x:6;--y:86;--w:16;--d:.8;--r:4"><div class="ph" style="--pa:#6cc04a;--pb:#ffd23f" data-label="photo : flash du mois"></div></div>
+    <div class="fly__i fly__i--ring" style="--x:40;--y:93;--w:7;--d:1.6;--c:var(--red)"><i></i></div>
+    <div class="fly__i" style="--x:74;--y:88;--w:15;--d:1.3;--r:-8"><div class="ph" data-label="photo : atelier"></div></div>
+    <div class="fly__i fly__i--ring" style="--x:58;--y:84;--w:5;--d:.5;--c:var(--sun)"><i></i></div>
+  </div>
+
+  <div class="styles__inner">
+    <h2 class="sr" id="styles-h">Les styles : cartoon, sticker, noir et gris</h2>
+    <img class="stk" src="assets/stk-star.svg" alt="" style="--sx:84%;--sy:-78px;--sw:110px;--sr:-14deg;--mx:36%;--my:-62px">
+    <div class="styles__list">
+      <article class="style" data-style="cartoon" style="--pa:#7a4fd6;--pb:#ffb3d1">
+        <div class="style__bg ph" data-label="photo : grande pièce cartoon couleur"></div>
+        <div class="style__dots" aria-hidden="true"><div><svg viewBox="0 0 450 364"><ellipse cx="225" cy="26" rx="40" ry="21"/><ellipse cx="45" cy="78" rx="40" ry="21"/><ellipse cx="135" cy="78" rx="40" ry="21"/><ellipse cx="225" cy="78" rx="40" ry="21"/><ellipse cx="225" cy="130" rx="40" ry="21"/><ellipse cx="225" cy="182" rx="40" ry="21"/><ellipse cx="225" cy="234" rx="40" ry="21"/><ellipse cx="225" cy="286" rx="40" ry="21"/><ellipse cx="45" cy="338" rx="40" ry="21"/><ellipse cx="135" cy="338" rx="40" ry="21"/><ellipse cx="225" cy="338" rx="40" ry="21"/><ellipse cx="315" cy="338" rx="40" ry="21"/><ellipse cx="405" cy="338" rx="40" ry="21"/></svg></div></div>
+        <div class="style__sheet"><div class="style__paper">
+          <button class="style__head" type="button" aria-expanded="false" aria-controls="st-cartoon"><span class="style__kicker">Style</span><span class="style__name">Cartoon</span></button>
+          <div class="style__body" id="st-cartoon"><div class="style__body-in">
+            <p>Persos de ton enfance, mascottes, créatures inventées : contours épais, couleurs saturées, expressions exagérées. C'est ce que je préfère tatouer.</p>
+            <ul class="style__pts"><li>Couleur</li><li>Lignes épaisses</li><li>Sur mesure</li></ul>
+            <div class="style__actions"><a class="pillbtn" href="#style-cartoon">Voir les tattoos</a><a class="roundbtn" href="#style-cartoon" aria-label="Voir les tattoos cartoon"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a></div>
+            <span class="style__logo" aria-hidden="true">YAGO</span>
+          </div></div>
+        </div></div>
+        <span class="style__plus" aria-hidden="true"></span>
+        <span class="style__label" aria-hidden="true">Cartoon <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </article>
+      <article class="style" data-style="sticker" style="--pa:#2f66d0;--pb:#a8e6b0">
+        <div class="style__bg ph" data-label="photo : bras rempli de stickers"></div>
+        <div class="style__dots" aria-hidden="true"><div><svg viewBox="0 0 450 364"><ellipse cx="135" cy="26" rx="40" ry="21"/><ellipse cx="225" cy="26" rx="40" ry="21"/><ellipse cx="315" cy="26" rx="40" ry="21"/><ellipse cx="45" cy="78" rx="40" ry="21"/><ellipse cx="405" cy="78" rx="40" ry="21"/><ellipse cx="405" cy="130" rx="40" ry="21"/><ellipse cx="135" cy="182" rx="40" ry="21"/><ellipse cx="225" cy="182" rx="40" ry="21"/><ellipse cx="315" cy="182" rx="40" ry="21"/><ellipse cx="45" cy="234" rx="40" ry="21"/><ellipse cx="45" cy="286" rx="40" ry="21"/><ellipse cx="45" cy="338" rx="40" ry="21"/><ellipse cx="135" cy="338" rx="40" ry="21"/><ellipse cx="225" cy="338" rx="40" ry="21"/><ellipse cx="315" cy="338" rx="40" ry="21"/><ellipse cx="405" cy="338" rx="40" ry="21"/></svg></div></div>
+        <div class="style__sheet"><div class="style__paper">
+          <button class="style__head" type="button" aria-expanded="false" aria-controls="st-sticker"><span class="style__kicker">Style</span><span class="style__name">Sticker</span></button>
+          <div class="style__body" id="st-sticker"><div class="style__body-in">
+            <p>Des petites pièces façon autocollant, avec leur liseré blanc et leur ombre portée. Parfaites pour une première fois, ou pour remplir un bras une par une.</p>
+            <ul class="style__pts"><li>Liseré blanc</li><li>Petits formats</li><li>Flashs dispo</li></ul>
+            <div class="style__actions"><a class="pillbtn" href="#style-sticker">Voir les tattoos</a><a class="roundbtn" href="#style-sticker" aria-label="Voir les tattoos sticker"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a></div>
+            <span class="style__logo" aria-hidden="true">YAGO</span>
+          </div></div>
+        </div></div>
+        <span class="style__plus" aria-hidden="true"></span>
+        <span class="style__label" aria-hidden="true">Sticker <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </article>
+      <article class="style" data-style="ng" style="--pa:#17141f;--pb:#8f8a9c">
+        <div class="style__bg ph" data-label="photo : pièce noir et gris"></div>
+        <div class="style__dots" aria-hidden="true"><div><svg viewBox="0 0 450 364"><ellipse cx="45" cy="26" rx="40" ry="21"/><ellipse cx="135" cy="26" rx="40" ry="21"/><ellipse cx="225" cy="26" rx="40" ry="21"/><ellipse cx="315" cy="26" rx="40" ry="21"/><ellipse cx="405" cy="26" rx="40" ry="21"/><ellipse cx="315" cy="78" rx="40" ry="21"/><ellipse cx="225" cy="130" rx="40" ry="21"/><ellipse cx="135" cy="182" rx="40" ry="21"/><ellipse cx="225" cy="182" rx="40" ry="21"/><ellipse cx="315" cy="182" rx="40" ry="21"/><ellipse cx="405" cy="234" rx="40" ry="21"/><ellipse cx="405" cy="286" rx="40" ry="21"/><ellipse cx="45" cy="338" rx="40" ry="21"/><ellipse cx="135" cy="338" rx="40" ry="21"/><ellipse cx="225" cy="338" rx="40" ry="21"/><ellipse cx="315" cy="338" rx="40" ry="21"/></svg></div></div>
+        <div class="style__sheet"><div class="style__paper">
+          <button class="style__head" type="button" aria-expanded="false" aria-controls="st-ng"><span class="style__kicker">Style</span><span class="style__name">N&amp;G</span></button>
+          <div class="style__body" id="st-ng"><div class="style__body-in">
+            <p>Le cartoon en noir et gris : ombrages en dotwork, trames et gros contrastes. La même énergie que la couleur, avec une ambiance de vieux dessin animé.</p>
+            <ul class="style__pts"><li>Dotwork</li><li>Trames</li><li>Contrastes</li></ul>
+            <div class="style__actions"><a class="pillbtn" href="#style-ng">Voir les tattoos</a><a class="roundbtn" href="#style-ng" aria-label="Voir les tattoos ng"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a></div>
+            <span class="style__logo" aria-hidden="true">YAGO</span>
+          </div></div>
+        </div></div>
+        <span class="style__plus" aria-hidden="true"></span>
+        <span class="style__label" aria-hidden="true">N&amp;G <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      </article>
+    </div>
+  </div>
+
+  <img class="stk" src="assets/stk-bolt.svg" alt="" style="--sx:91.5%;--sy:70%;--sw:96px;--sr:12deg;--mx:70%;--my:calc(100% - 96px)">
+</section>
+
+<!-- ============ PRÉSENTATION (karaoké + sticker baladeur) ============ -->
+<section class="about" id="parcours">
+  <div class="about__wrap">
+    <p class="about__text" data-karaoke>Moi c'est Yago. Ça fait <em>dix ans</em> que je tatoue des persos de <em>cartoon,</em> des stickers et des bestioles en noir et gris, dans mon atelier à deux pas de Bastille. Tu arrives avec une idée, même floue. On en discute, je dessine, et tu repars avec une pièce qui <em>n'existe que sur toi.</em></p>
+    <!-- Sticker baladeur : remplacer par la tête de Yago -->
+    <svg class="about__face" aria-hidden="true" focusable="false" viewBox="0 0 200 200"><g fill="#fffaf5" stroke="#fffaf5" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"><circle cx="52" cy="52" r="26"/><circle cx="148" cy="52" r="26"/><ellipse cx="100" cy="108" rx="72" ry="66"/></g><g stroke="#15101f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><circle cx="52" cy="52" r="26" style="fill:var(--acc,#8f6bea)"/><circle cx="148" cy="52" r="26" style="fill:var(--acc,#8f6bea)"/><circle cx="52" cy="54" r="11" fill="#ffb3d1" stroke-width="5"/><circle cx="148" cy="54" r="11" fill="#ffb3d1" stroke-width="5"/><ellipse cx="100" cy="108" rx="72" ry="66" style="fill:color-mix(in srgb,var(--acc,#8f6bea) 72%,#fff)"/><ellipse cx="100" cy="130" rx="36" ry="28" fill="#fff3d6" stroke-width="5"/><ellipse cx="100" cy="116" rx="13" ry="9" fill="#15101f"/><path d="M100 125v12M84 142q16 12 32 0" fill="none" stroke-width="6"/><ellipse cx="72" cy="92" rx="9" ry="12" fill="#fff"/><ellipse cx="128" cy="92" rx="9" ry="12" fill="#fff"/><circle cx="74" cy="95" r="4" fill="#15101f" stroke="none"/><circle cx="130" cy="95" r="4" fill="#15101f" stroke="none"/><path d="M58 72q14-10 26-2M116 70q12-8 26 2" fill="none"/><path d="M150 118q10 4 8 14" fill="none" stroke="#ff6fa8" stroke-width="5"/></g></svg>
+  </div>
+  <a class="cta cta--plain" href="#parcours-complet" data-reveal>
+    <span class="cta__label">Lire mon parcours</span>
+    <span class="cta__picto" aria-hidden="true"><svg class="cta__arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></span>
+  </a>
+  <img class="stk" src="assets/stk-eye.svg" alt="" style="--sx:82%;--sy:4%;--sw:120px;--sr:9deg;--mx:72%;--my:22px">
+</section>
+
+<!-- ============ CHIFFRES (compteurs) ============ -->
+<!-- PLACEHOLDER : "1200" pièces est un chiffre inventé, à remplacer par Yago. -->
+<section class="figures" aria-label="Quelques chiffres">
+  <div class="figure"><p class="figure__n"><span class="odo" data-value="10">10</span><small>ans</small></p><p class="figure__l">d'expérience</p></div>
+  <div class="figure"><p class="figure__n"><span class="odo" data-value="75011">75011</span></p><p class="figure__l">Paris Bastille</p></div>
+  <div class="figure"><p class="figure__n"><span class="odo" data-value="1200">1200</span><small>+</small></p><p class="figure__l">pièces cartoon tatouées</p></div>
+  <svg class="stk" aria-hidden="true" focusable="false" style="--sx:90%;--sy:-9%;--sw:104px;--sr:-10deg;--mx:74%;--my:-36px" viewBox="0 0 200 200"><g fill="#fffaf5" stroke="#fffaf5" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"><path d="M100 14c8 34 54 52 54 100a54 60 0 0 1-108 0c0-22 10-34 20-46c2 18 10 26 18 26c-6-30 4-58 16-80z"/></g><g stroke="#15101f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 14c8 34 54 52 54 100a54 60 0 0 1-108 0c0-22 10-34 20-46c2 18 10 26 18 26c-6-30 4-58 16-80z" style="fill:var(--acc,#7a4fd6)"/><path d="M100 96c4 18 24 24 24 46a24 28 0 0 1-48 0c0-18 16-26 24-46z" fill="#ffd23f" stroke-width="5"/></g></svg>
+</section>
+
+<!-- ============ GOODIES ============ -->
+<section class="goodies" id="goodies">
+  <div class="goodies__txt">
+    <h2 class="h2 goodies__title" data-lines><span class="line"><span class="line__in">Goodies</span></span></h2>
+    <p data-reveal>Stickers, prints et petites séries dessinés à l'atelier. Pour repartir avec du Yago sans passer sous l'aiguille.</p>
+    <a class="cta cta--plain" href="https://yagothebear.sumupstore.com" target="_blank" rel="noopener" data-reveal>
+      <span class="cta__label">Voir la boutique</span>
+      <span class="cta__picto" aria-hidden="true"><svg class="cta__arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+    </a>
+  </div>
+  <div class="car" data-car>
+    <div class="car__track" tabindex="0" aria-label="Carrousel des goodies">
+      <figure class="car__item"><div class="ph" style="--pa:#ff6fa8;--pb:#ffe08a" data-label="photo : pack de stickers"></div><figcaption>Packs de stickers</figcaption></figure>
+      <figure class="car__item"><div class="ph" style="--pa:#3f7df0;--pb:#c9b8ff" data-label="photo : print A4"></div><figcaption>Prints signés</figcaption></figure>
+      <figure class="car__item"><div class="ph" data-label="photo : tote bag"></div><figcaption>Tote bags</figcaption></figure>
+      <figure class="car__item"><div class="ph" style="--pa:#17141f;--pb:#8f8a9c" data-label="photo : pins"></div><figcaption>Pins émaillés</figcaption></figure>
+      <figure class="car__item"><div class="ph" style="--pa:#6cc04a;--pb:#fff3b0" data-label="photo : t-shirt"></div><figcaption>T-shirts</figcaption></figure>
+    </div>
+    <div class="car__nav">
+      <button type="button" data-car-prev aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M19 12H6M11.5 6l-6 6 6 6"/></svg></button>
+      <button type="button" data-car-next aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <!-- stickers fixes du bandeau (toujours visibles) -->
+  <img class="stk stk--keep" src="assets/stk-smiley.svg" alt="" style="--sx:-1.5%;--sy:-11%;--sw:112px;--sr:-16deg;--mx:3%;--my:-34px">
+  <img class="stk stk--keep" src="assets/stk-heart.svg" alt="" style="--sx:40%;--sy:86%;--sw:100px;--sr:10deg;--mx:74%;--my:calc(100% - 78px)">
+  <img class="stk stk--keep" src="assets/stk-burst.svg" alt="" style="--sx:91%;--sy:-8%;--sw:92px;--sr:14deg;--mx:76%;--my:-26px">
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="faq__side">
+    <h2 class="h2 emboss" data-lines><span class="line"><span class="line__in">FAQ</span></span></h2>
+    <p data-reveal>Les questions qu'on me pose avant chaque projet. Si la tienne n'y est pas, écris-moi.</p>
+  </div>
+  <div class="faq__list">
+    <div class="qa is-open">
+      <button class="qa__q" type="button" aria-expanded="true"><span>Comment se passe un projet ?</span><i aria-hidden="true"></i></button>
+      <div class="qa__a"><div class="qa__a-in">
+        <p class="qa__short">Tu m'écris avec ton idée, on cale un rendez-vous, je dessine, et on valide le dessin ensemble avant de piquer.</p>
+        <p class="qa__long">Tu m'écris avec ton idée, l'emplacement et la taille que tu imagines, même si c'est encore flou. On cale un rendez-vous à l'atelier ou en visio pour en parler. Je dessine ensuite une proposition sur mesure, que tu découvres avant la séance. On ajuste les détails ensemble, et on ne pique que quand le dessin te plaît vraiment.</p>
+        <a class="qa__link" href="#fiche-projet">Fiche complète <svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </div>
+    <div class="qa">
+      <button class="qa__q" type="button" aria-expanded="false"><span>Combien coûte un tattoo ?</span><i aria-hidden="true"></i></button>
+      <div class="qa__a"><div class="qa__a-in">
+        <p class="qa__short">Ça dépend de la taille, de l'emplacement et du niveau de détail. Tu as un prix ferme avant de commencer.</p>
+        <p class="qa__long">Le prix dépend de la taille, de l'emplacement, du niveau de détail et de la couleur. Après notre échange, je t'annonce un prix ferme : pas de surprise le jour de la séance. Pour les grosses pièces, on découpe en plusieurs séances et tu règles à chaque fois.</p>
+        <a class="qa__link" href="#fiche-tarifs">Fiche complète <svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </div>
+    <div class="qa">
+      <button class="qa__q" type="button" aria-expanded="false"><span>Tu proposes des flashs ?</span><i aria-hidden="true"></i></button>
+      <div class="qa__a"><div class="qa__a-in">
+        <p class="qa__short">Oui, des planches de flashs sortent régulièrement sur Instagram. Chaque flash n'est tatoué qu'une seule fois.</p>
+        <p class="qa__long">Oui. Je publie régulièrement des planches de flashs sur Instagram, surtout en sticker et en cartoon. Chaque flash n'est tatoué qu'une seule fois : premier arrivé, premier servi. Tu peux aussi partir d'un flash et me demander de l'adapter à ton idée.</p>
+        <a class="qa__link" href="#fiche-flashs">Fiche complète <svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </div>
+    <div class="qa">
+      <button class="qa__q" type="button" aria-expanded="false"><span>Est-ce que ça fait mal ?</span><i aria-hidden="true"></i></button>
+      <div class="qa__a"><div class="qa__a-in">
+        <p class="qa__short">Un peu, et ça varie selon la zone. On fait des pauses quand tu veux, personne ne te chronomètre.</p>
+        <p class="qa__long">Un peu, oui, et ça varie beaucoup selon la zone et selon les gens. Les côtes et les pieds piquent plus que l'avant-bras. On fait des pauses quand tu veux, tu peux venir avec de quoi grignoter, et je t'explique tout avant de démarrer pour que tu saches à quoi t'attendre.</p>
+        <a class="qa__link" href="#fiche-douleur">Fiche complète <svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </div>
+    <div class="qa">
+      <button class="qa__q" type="button" aria-expanded="false"><span>Comment en prendre soin après ?</span><i aria-hidden="true"></i></button>
+      <div class="qa__a"><div class="qa__a-in">
+        <p class="qa__short">Tu repars avec une fiche de soins. En gros : propre, hydraté, pas de soleil ni de piscine pendant la cicatrisation.</p>
+        <p class="qa__long">Tu repars avec une fiche de soins détaillée. En résumé : tu laves doucement, tu hydrates avec la crème conseillée, tu évites le soleil, la piscine et les frottements pendant toute la cicatrisation. Si tu as un doute, tu m'envoies une photo et je te réponds.</p>
+        <a class="qa__link" href="#fiche-soins">Fiche complète <svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </div>
+  </div>
+  <svg class="stk" aria-hidden="true" focusable="false" style="--sx:3%;--sy:76%;--sw:108px;--sr:-18deg;--mx:72%;--my:44px" viewBox="0 0 200 200"><g fill="#fffaf5" stroke="#fffaf5" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="100" cy="132" rx="44" ry="36"/><ellipse cx="42" cy="88" rx="17" ry="22"/><ellipse cx="80" cy="54" rx="17" ry="23"/><ellipse cx="122" cy="54" rx="17" ry="23"/><ellipse cx="160" cy="88" rx="17" ry="22"/></g><g stroke="#15101f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><g style="fill:var(--acc,#7a4fd6)"><ellipse cx="100" cy="132" rx="44" ry="36"/><ellipse cx="42" cy="88" rx="17" ry="22"/><ellipse cx="80" cy="54" rx="17" ry="23"/><ellipse cx="122" cy="54" rx="17" ry="23"/><ellipse cx="160" cy="88" rx="17" ry="22"/></g></g></svg>
+</section>
+
+<!-- ============ AVIS GOOGLE (masqués au lancement) ============ -->
+<!-- PLACEHOLDER : avis et note inventés, uniquement pour montrer la mise en page. -->
+<section class="avis" id="avis">
+  <div class="avis__head">
+    <div class="avis__stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+    <h2 class="avis__title">Avis Google</h2>
+    <p class="avis__src">(exemples de mise en page)</p>
+  </div>
+  <div class="car car--avis" data-car>
+    <div class="car__track" tabindex="0" aria-label="Carrousel des avis">
+      <blockquote class="rev"><p>« Je suis venue avec une idée bancale, je repars avec le perso de mes rêves. Trait net, couleurs folles. »</p><footer><b>Inès M.</b><span>Cartoon couleur</span></footer></blockquote>
+      <blockquote class="rev"><p>« Troisième sticker chez Yago, et ce n'est pas le dernier. Accueil au top, on rigole bien. »</p><footer><b>Bastien R.</b><span>Sticker</span></footer></blockquote>
+      <blockquote class="rev"><p>« Il a pris le temps de tout m'expliquer pour mon premier tattoo. Cicatrisation parfaite. »</p><footer><b>Clémence D.</b><span>N&amp;G</span></footer></blockquote>
+      <blockquote class="rev"><p>« Un vrai style, reconnaissable entre mille. Mon bras ressemble à un cahier de textes de collège, et j'adore. »</p><footer><b>Malik A.</b><span>Sticker</span></footer></blockquote>
+    </div>
+    <div class="car__nav">
+      <button type="button" data-car-prev aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M19 12H6M11.5 6l-6 6 6 6"/></svg></button>
+      <button type="button" data-car-next aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<!-- PLACEHOLDERS : horaires, compte Instagram et liens de l'arborescence sont à confirmer par Yago. -->
+<footer class="foot" id="contact">
+  <div class="foot__grid">
+    <a class="foot__map" href="https://www.google.com/maps/search/?api=1&query=31+rue+du+Faubourg+Saint-Antoine+75011+Paris" target="_blank" rel="noopener" aria-label="Ouvrir l'atelier dans Google Maps">
+      <span class="foot__pin"></span><span class="foot__maplabel">carte Google Maps à intégrer</span>
+    </a>
+    <div class="foot__col">
+      <h3>L'atelier</h3>
+      <p>31 rue du Faubourg Saint-Antoine<br>75011 Paris Bastille</p>
+      <h3>Jours et horaires</h3>
+      <p>Du mardi au samedi<br>11h à 19h, sur rendez-vous</p>
+    </div>
+    <div class="foot__col foot__col--side">
+      <a class="cta cta--bubble cta--light" href="mailto:hello@yagothebear.fr">
+        <span class="cta__label">Discussion de projet</span>
+        <span class="cta__picto" aria-hidden="true">
+        <svg class="cta__bubble" viewBox="0 0 100 92"><path d="M24 5h54a17 17 0 0 1 17 17v28a17 17 0 0 1-17 17H46L18 88l8-21h-2A17 17 0 0 1 7 50V22A17 17 0 0 1 24 5z"/></svg>
+        <svg class="cta__arrow" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+        <svg class="cta__sparks" viewBox="0 0 40 40"><path d="M6 30l8-8M20 22V8M30 26l8-6"/></svg>
+      </span>
+      </a>
+      <a class="foot__insta" href="https://www.instagram.com/yagothebear" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@yagothebear
+      </a>
+    </div>
+    <div class="foot__col">
+      <h3>Le site</h3>
+      <ul class="foot__nav">
+        <li><a href="#top">Accueil</a></li>
+        <li><a href="#styles">Styles</a>
+          <ul><li><a href="#styles">Cartoon</a></li><li><a href="#styles">Sticker</a></li><li><a href="#styles">N&amp;G</a></li></ul></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#goodies">Goodies</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#mentions">Mentions légales</a></li>
+      </ul>
+    </div>
+    <a class="credit" href="https://sharpunk.com" target="_blank" rel="noopener" aria-label="Site par Sharpunk">
+      <span class="credit__k">Site par</span>
+      <img class="credit__logo" src="assets/sharpunk-logo.svg" alt="" width="96" height="85">
+      <span class="credit__n">Sharpunk</span>
+    </a>
+  </div>
+
+  <div class="foot__marquee" aria-hidden="true"><div class="foot__marquee-in">
+    <span>Yago the Bear</span><span class="fill">Paris Bastille</span><span>Yago the Bear</span><span class="fill">Paris Bastille</span>
+    <span>Yago the Bear</span><span class="fill">Paris Bastille</span><span>Yago the Bear</span><span class="fill">Paris Bastille</span>
+  </div></div>
+  <p class="foot__legal">© 2026 Yago the Bear. Tous droits réservés.</p>
+</footer>
+
+<!-- ============ PANNEAU VARIANTES (outil de comparaison, à retirer en prod) ============ -->
+<aside class="vp" id="vp" data-lenis-prevent hidden>
+  <button class="vp__toggle" type="button" aria-expanded="false" aria-controls="vp-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    <span>Variantes</span>
+  </button>
+  <div class="vp__panel" id="vp-panel" hidden>
+    <div class="vp__axes"></div>
+    <div class="vp__foot">
+      <button type="button" data-vp-reco>Tout remettre en reco</button>
+      <button type="button" data-vp-copy>Copier le lien</button>
+    </div>
+  </div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
